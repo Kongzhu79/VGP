@@ -59,6 +59,14 @@ public class Main {
             f.femTASEFFallOff(io.getTime(), m.getLayerListSplitUpdate(), c.getAdiabatic(), IO.inputList, true);
             io.SystemOut(m.getLayerThickness(), f.TList, f.getLayerCountUpdate());
         }
+//Explicit solver, Specific heat, each layer is divided into multiple elements
+//Added function with heat of vaporisation in separate array
+        else if (Constants.MODEL == 5) {
+            out.println("Model 2");
+            m.material(IO.inputList, true);
+            f.femSplitFallOffMoist(io.getTime(), m.getLayerListSplitUpdate(), c.getAdiabatic(), IO.inputList, true);
+            io.SystemOut(m.getLayerThickness(), f.TList, f.getLayerCountUpdate());
+        }
         long endTime = nanoTime();
         io.printTime(startTime, endTime);
     }
